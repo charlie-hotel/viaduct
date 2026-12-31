@@ -16,11 +16,11 @@ I'll be adding Sparkle support to this in v1.2, so please check back - after tha
 
 ## Supported keyboards
 
-| Firmware   | Connection            |
-| ---------- | --------------------- |
-| VIA        | USB, Bluetooth        |
-| Vial       | USB                   |
-| ZMK        | USB serial, Bluetooth |
+| Firmware | Connection            |
+| -------- | --------------------- |
+| VIA      | USB, Bluetooth        |
+| Vial     | USB                   |
+| ZMK      | USB serial, Bluetooth |
 
 For VIA and Vial keyboards, Viaduct can edit everything you could edit in the official UIs. Sections only appear when the keyboard's firmware supports it.
 
@@ -48,3 +48,7 @@ swift test
 ## License
 
 Viaduct is licensed under the GNU General Public License v3.0. See `LICENSE`.
+
+## AI Disclosure
+
+Yes, I sat in the cuck chair. However, I have gone to great manual pains to make sure you're not exposed to any vomitous LLM output text and that the UI of this application isn't covered in wacky gradients and pointless greeblies, and that it's performant and most importantly, functional.
