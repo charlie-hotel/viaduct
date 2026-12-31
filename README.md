@@ -20,7 +20,7 @@ I'll be adding Sparkle support to this in v1.2, so please check back - after tha
 | ---------- | --------------------- |
 | VIA        | USB, Bluetooth        |
 | Vial       | USB                   |
-| ZMK Studio | USB serial, Bluetooth |
+| ZMK        | USB serial, Bluetooth |
 
 For VIA and Vial keyboards, Viaduct can edit everything you could edit in the official UIs. Sections only appear when the keyboard's firmware supports it.
 
