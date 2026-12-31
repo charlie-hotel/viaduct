@@ -1,0 +1,49 @@
+name: Viaduct
+options:
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+packages:
+  ViaductPackage:
+    path: .
+targets:
+  Viaduct:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Viaduct
+        excludes:
+          - Resources
+      - path: Sources/Viaduct/Resources
+        type: folder
+        buildPhase: resources
+      - path: resources/AppIcon.icon
+        buildPhase: resources
+    dependencies:
+      - package: ViaductPackage
+        product: ViaductCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: zone.kuritakey.viaduct
+        PRODUCT_NAME: Viaduct
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Viaduct
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Viaduct connects to keyboards over Bluetooth to change their keymaps."
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development"
+        DEVELOPMENT_TEAM: AC7AGP27GM
+schemes:
+  Viaduct:
+    build:
+      targets:
+        Viaduct: all
+    run:
+      config: Debug

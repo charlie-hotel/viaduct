@@ -1,0 +1,440 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		068429125FFF8F2F9B2EBD57 /* ViaductApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 869E60E91D774AA7232B02B1 /* ViaductApp.swift */; };
+		160C331F261A49B1B49B26D7 /* StudioKeycodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12F301A018ED37EE4A31912F /* StudioKeycodes.swift */; };
+		1E78B5A5FA411B90F1309E6E /* StudioViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843D49A245E6C836458D6356 /* StudioViews.swift */; };
+		399C9F11361B341824CFE77D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8DBB4F93F1285269ADA06D /* AppModel.swift */; };
+		4A3F0306BC67FED617566DD7 /* BoardFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F285DBA78388662A07D7D95 /* BoardFeatures.swift */; };
+		4D4839B711C36AF59138FB70 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 9DA1F0D048E2ACB6DB721DF0 /* AppIcon.icon */; };
+		53BD28DC2697E21AE515F566 /* FeatureViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0960449DD258471ABDF4C91A /* FeatureViews.swift */; };
+		6553F4C9E4F8377D35E1ADF5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 10428B3B9D3FFB553FE117C7 /* Assets.xcassets */; };
+		6DB9E28AAAC3210232ED3352 /* BoardSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4C994C66B2B41AFE839D1BA /* BoardSession.swift */; };
+		70157C1144CD764260DA2F3B /* Resources in Resources */ = {isa = PBXBuildFile; fileRef = DAF1E3FE9896B1B63E1C551C /* Resources */; };
+		75922E92E4A128975A5390ED /* KeyLegend.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACAE8148B1D0D54D9E294800 /* KeyLegend.swift */; };
+		7E900156CAB3F9CD5C8D0165 /* BoardCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3841CF6FAFB9066E89E53A5E /* BoardCanvas.swift */; };
+		8038A845D4C71F518CADA6BB /* KeycodePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2327B875CE2C63C3FFEA6F58 /* KeycodePicker.swift */; };
+		A845F4D7DD6C6B1B96B46DC3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B189CADDF611BED919F13D1C /* ContentView.swift */; };
+		B409FD92169B760B8E2D5E6A /* StudioSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E013A761A65CBA45F6D458 /* StudioSession.swift */; };
+		C0C43B501CC272BAD19B8B17 /* EntryDifferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E9E9C33E39899FAB964A5EA /* EntryDifferences.swift */; };
+		ED4A5BBC553EBEBAFA69D002 /* ViaductCore in Frameworks */ = {isa = PBXBuildFile; productRef = 992630486C9AF9DE0490FAB3 /* ViaductCore */; };
+		EE1B967F917B6253FD1C8C28 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CE32C2BB1595550685AD2 /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0960449DD258471ABDF4C91A /* FeatureViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureViews.swift; sourceTree = "<group>"; };
+		10428B3B9D3FFB553FE117C7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		12F301A018ED37EE4A31912F /* StudioKeycodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioKeycodes.swift; sourceTree = "<group>"; };
+		2327B875CE2C63C3FFEA6F58 /* KeycodePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeycodePicker.swift; sourceTree = "<group>"; };
+		2A8DBB4F93F1285269ADA06D /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		3841CF6FAFB9066E89E53A5E /* BoardCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardCanvas.swift; sourceTree = "<group>"; };
+		42E6A28C86C693D4148DB90E /* viaduct */ = {isa = PBXFileReference; lastKnownFileType = folder; name = viaduct; path = .; sourceTree = SOURCE_ROOT; };
+		4C5CE32C2BB1595550685AD2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4F285DBA78388662A07D7D95 /* BoardFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardFeatures.swift; sourceTree = "<group>"; };
+		5E9E9C33E39899FAB964A5EA /* EntryDifferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDifferences.swift; sourceTree = "<group>"; };
+		843D49A245E6C836458D6356 /* StudioViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioViews.swift; sourceTree = "<group>"; };
+		869E60E91D774AA7232B02B1 /* ViaductApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViaductApp.swift; sourceTree = "<group>"; };
+		88E013A761A65CBA45F6D458 /* StudioSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioSession.swift; sourceTree = "<group>"; };
+		9DA1F0D048E2ACB6DB721DF0 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		A37C3C24384547982754F0EE /* Viaduct.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Viaduct.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACAE8148B1D0D54D9E294800 /* KeyLegend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyLegend.swift; sourceTree = "<group>"; };
+		B189CADDF611BED919F13D1C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DAF1E3FE9896B1B63E1C551C /* Resources */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Resources; path = Sources/Viaduct/Resources; sourceTree = SOURCE_ROOT; };
+		F4C994C66B2B41AFE839D1BA /* BoardSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardSession.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B348EB69DD66972884C1D0F9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED4A5BBC553EBEBAFA69D002 /* ViaductCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		085C626C5FF443CD47D69871 = {
+			isa = PBXGroup;
+			children = (
+				1E2D2322455F903336DE66DF /* Packages */,
+				649166D348C26E70C1BE613A /* resources */,
+				CF63F65F6AE26DCB91D428E5 /* Sources */,
+				7C0E8ABABEAAC589DEB809EA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1E2D2322455F903336DE66DF /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				42E6A28C86C693D4148DB90E /* viaduct */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		4592626AC11516662F921EEB /* Viaduct */ = {
+			isa = PBXGroup;
+			children = (
+				2A8DBB4F93F1285269ADA06D /* AppModel.swift */,
+				10428B3B9D3FFB553FE117C7 /* Assets.xcassets */,
+				3841CF6FAFB9066E89E53A5E /* BoardCanvas.swift */,
+				4F285DBA78388662A07D7D95 /* BoardFeatures.swift */,
+				F4C994C66B2B41AFE839D1BA /* BoardSession.swift */,
+				B189CADDF611BED919F13D1C /* ContentView.swift */,
+				5E9E9C33E39899FAB964A5EA /* EntryDifferences.swift */,
+				0960449DD258471ABDF4C91A /* FeatureViews.swift */,
+				2327B875CE2C63C3FFEA6F58 /* KeycodePicker.swift */,
+				ACAE8148B1D0D54D9E294800 /* KeyLegend.swift */,
+				DAF1E3FE9896B1B63E1C551C /* Resources */,
+				4C5CE32C2BB1595550685AD2 /* SettingsView.swift */,
+				12F301A018ED37EE4A31912F /* StudioKeycodes.swift */,
+				88E013A761A65CBA45F6D458 /* StudioSession.swift */,
+				843D49A245E6C836458D6356 /* StudioViews.swift */,
+				869E60E91D774AA7232B02B1 /* ViaductApp.swift */,
+			);
+			path = Viaduct;
+			sourceTree = "<group>";
+		};
+		649166D348C26E70C1BE613A /* resources */ = {
+			isa = PBXGroup;
+			children = (
+				9DA1F0D048E2ACB6DB721DF0 /* AppIcon.icon */,
+			);
+			path = resources;
+			sourceTree = "<group>";
+		};
+		7C0E8ABABEAAC589DEB809EA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A37C3C24384547982754F0EE /* Viaduct.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CF63F65F6AE26DCB91D428E5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4592626AC11516662F921EEB /* Viaduct */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FF44307020060B6248DAED46 /* Viaduct */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 30E438FE7382C7E659C371C1 /* Build configuration list for PBXNativeTarget "Viaduct" */;
+			buildPhases = (
+				8447CB9A519BE4019124E3E9 /* Sources */,
+				2734418A22F3D57141CDDA1B /* Resources */,
+				B348EB69DD66972884C1D0F9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Viaduct;
+			packageProductDependencies = (
+				992630486C9AF9DE0490FAB3 /* ViaductCore */,
+			);
+			productName = Viaduct;
+			productReference = A37C3C24384547982754F0EE /* Viaduct.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		09E4D0EEC295AD42EF85A3EE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FF44307020060B6248DAED46 = {
+						DevelopmentTeam = AC7AGP27GM;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D62076400568A8551725B671 /* Build configuration list for PBXProject "Viaduct" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 085C626C5FF443CD47D69871;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7B51467DB5C1081A785E02F6 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7C0E8ABABEAAC589DEB809EA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF44307020060B6248DAED46 /* Viaduct */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2734418A22F3D57141CDDA1B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D4839B711C36AF59138FB70 /* AppIcon.icon in Resources */,
+				6553F4C9E4F8377D35E1ADF5 /* Assets.xcassets in Resources */,
+				70157C1144CD764260DA2F3B /* Resources in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8447CB9A519BE4019124E3E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				399C9F11361B341824CFE77D /* AppModel.swift in Sources */,
+				7E900156CAB3F9CD5C8D0165 /* BoardCanvas.swift in Sources */,
+				4A3F0306BC67FED617566DD7 /* BoardFeatures.swift in Sources */,
+				6DB9E28AAAC3210232ED3352 /* BoardSession.swift in Sources */,
+				A845F4D7DD6C6B1B96B46DC3 /* ContentView.swift in Sources */,
+				C0C43B501CC272BAD19B8B17 /* EntryDifferences.swift in Sources */,
+				53BD28DC2697E21AE515F566 /* FeatureViews.swift in Sources */,
+				75922E92E4A128975A5390ED /* KeyLegend.swift in Sources */,
+				8038A845D4C71F518CADA6BB /* KeycodePicker.swift in Sources */,
+				EE1B967F917B6253FD1C8C28 /* SettingsView.swift in Sources */,
+				160C331F261A49B1B49B26D7 /* StudioKeycodes.swift in Sources */,
+				B409FD92169B760B8E2D5E6A /* StudioSession.swift in Sources */,
+				1E78B5A5FA411B90F1309E6E /* StudioViews.swift in Sources */,
+				068429125FFF8F2F9B2EBD57 /* ViaductApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0C06BAF5B790747B1F822EB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6DF09EFEE50E015232BD4414 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CB3378B6A83660EB43B56297 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AC7AGP27GM;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Viaduct;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Viaduct connects to keyboards over Bluetooth to change their keymaps.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = zone.kuritakey.viaduct;
+				PRODUCT_NAME = Viaduct;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		FCF15DB3DA70C34490D9AF88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AC7AGP27GM;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Viaduct;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Viaduct connects to keyboards over Bluetooth to change their keymaps.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = zone.kuritakey.viaduct;
+				PRODUCT_NAME = Viaduct;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		30E438FE7382C7E659C371C1 /* Build configuration list for PBXNativeTarget "Viaduct" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB3378B6A83660EB43B56297 /* Debug */,
+				FCF15DB3DA70C34490D9AF88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D62076400568A8551725B671 /* Build configuration list for PBXProject "Viaduct" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DF09EFEE50E015232BD4414 /* Debug */,
+				0C06BAF5B790747B1F822EB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7B51467DB5C1081A785E02F6 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		992630486C9AF9DE0490FAB3 /* ViaductCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ViaductCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 09E4D0EEC295AD42EF85A3EE /* Project object */;
+}

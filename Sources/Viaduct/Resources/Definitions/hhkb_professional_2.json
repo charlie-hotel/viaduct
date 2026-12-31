@@ -1,0 +1,1275 @@
+{
+  "name": "HHKB Professional 2",
+  "vendorProductId": 139657472,
+  "firmwareVersion": 0,
+  "menus": [
+    {
+      "label": "Config",
+      "content": [
+        {
+          "label": "Layer",
+          "content": [
+            {
+              "label": "BLE Device 1 Default Layer",
+              "type": "dropdown",
+              "options": [
+                [
+                  "Layer 0",
+                  0
+                ],
+                [
+                  "Layer 1",
+                  1
+                ],
+                [
+                  "Layer 2",
+                  2
+                ],
+                [
+                  "Layer 3",
+                  3
+                ],
+                [
+                  "Layer 4",
+                  4
+                ],
+                [
+                  "Layer 5",
+                  5
+                ],
+                [
+                  "Layer 6",
+                  6
+                ],
+                [
+                  "Layer 7",
+                  7
+                ]
+              ],
+              "content": [
+                "id_cfg_ble_dev1_layer",
+                16,
+                0
+              ]
+            },
+            {
+              "label": "BLE Device 2 Default Layer",
+              "type": "dropdown",
+              "options": [
+                [
+                  "Layer 0",
+                  0
+                ],
+                [
+                  "Layer 1",
+                  1
+                ],
+                [
+                  "Layer 2",
+                  2
+                ],
+                [
+                  "Layer 3",
+                  3
+                ],
+                [
+                  "Layer 4",
+                  4
+                ],
+                [
+                  "Layer 5",
+                  5
+                ],
+                [
+                  "Layer 6",
+                  6
+                ],
+                [
+                  "Layer 7",
+                  7
+                ]
+              ],
+              "content": [
+                "id_cfg_ble_dev2_layer",
+                16,
+                1
+              ]
+            },
+            {
+              "label": "BLE Device 3 Default Layer",
+              "type": "dropdown",
+              "options": [
+                [
+                  "Layer 0",
+                  0
+                ],
+                [
+                  "Layer 1",
+                  1
+                ],
+                [
+                  "Layer 2",
+                  2
+                ],
+                [
+                  "Layer 3",
+                  3
+                ],
+                [
+                  "Layer 4",
+                  4
+                ],
+                [
+                  "Layer 5",
+                  5
+                ],
+                [
+                  "Layer 6",
+                  6
+                ],
+                [
+                  "Layer 7",
+                  7
+                ]
+              ],
+              "content": [
+                "id_cfg_ble_dev3_layer",
+                16,
+                2
+              ]
+            },
+            {
+              "label": "BLE Device 4 Default Layer",
+              "type": "dropdown",
+              "options": [
+                [
+                  "Layer 0",
+                  0
+                ],
+                [
+                  "Layer 1",
+                  1
+                ],
+                [
+                  "Layer 2",
+                  2
+                ],
+                [
+                  "Layer 3",
+                  3
+                ],
+                [
+                  "Layer 4",
+                  4
+                ],
+                [
+                  "Layer 5",
+                  5
+                ],
+                [
+                  "Layer 6",
+                  6
+                ],
+                [
+                  "Layer 7",
+                  7
+                ]
+              ],
+              "content": [
+                "id_cfg_ble_dev4_layer",
+                16,
+                3
+              ]
+            },
+            {
+              "label": "USB Device Default Layer",
+              "type": "dropdown",
+              "options": [
+                [
+                  "Layer 0",
+                  0
+                ],
+                [
+                  "Layer 1",
+                  1
+                ],
+                [
+                  "Layer 2",
+                  2
+                ],
+                [
+                  "Layer 3",
+                  3
+                ],
+                [
+                  "Layer 4",
+                  4
+                ],
+                [
+                  "Layer 5",
+                  5
+                ],
+                [
+                  "Layer 6",
+                  6
+                ],
+                [
+                  "Layer 7",
+                  7
+                ]
+              ],
+              "content": [
+                "id_cfg_usb_dev_layer",
+                16,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Sleep",
+          "content": [
+            {
+              "label": "Allow Deep Sleep",
+              "type": "toggle",
+              "content": [
+                "id_cfg_deep_sleep",
+                17,
+                1
+              ]
+            },
+            {
+              "label": "Auto Sleep Timeout",
+              "type": "dropdown",
+              "options": [
+                [
+                  "30 min",
+                  30
+                ],
+                [
+                  "40 min",
+                  40
+                ],
+                [
+                  "50 min",
+                  50
+                ],
+                [
+                  "60 min",
+                  60
+                ],
+                [
+                  "70 min",
+                  70
+                ],
+                [
+                  "80 min",
+                  80
+                ],
+                [
+                  "90 min",
+                  90
+                ],
+                [
+                  "100 min",
+                  100
+                ],
+                [
+                  "110 min",
+                  110
+                ],
+                [
+                  "120 min",
+                  120
+                ],
+                [
+                  "130 min",
+                  130
+                ],
+                [
+                  "140 min",
+                  140
+                ],
+                [
+                  "150 min",
+                  150
+                ],
+                [
+                  "160 min",
+                  160
+                ],
+                [
+                  "170 min",
+                  170
+                ],
+                [
+                  "180 min",
+                  180
+                ],
+                [
+                  "190 min",
+                  190
+                ],
+                [
+                  "200 min",
+                  200
+                ],
+                [
+                  "210 min",
+                  210
+                ],
+                [
+                  "220 min",
+                  220
+                ],
+                [
+                  "230 min",
+                  230
+                ],
+                [
+                  "240 min",
+                  240
+                ]
+              ],
+              "content": [
+                "id_cfg_sleep_timeout",
+                17,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "label": "LED",
+          "content": [
+            {
+              "label": "Low Battery Indicator",
+              "type": "toggle",
+              "content": [
+                "id_cfg_low_pwr_indicate",
+                21,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reset",
+          "content": [
+            {
+              "label": "Factory Reset",
+              "type": "button",
+              "options": [
+                1
+              ],
+              "content": [
+                "id_cfg_factory_reset",
+                20,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Firmware",
+          "content": [
+            {
+              "label": "Keyboard Enter DFU Mode",
+              "type": "button",
+              "options": [
+                1
+              ],
+              "content": [
+                "id_cfg_dfu",
+                18,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Save",
+          "content": [
+            {
+              "label": "Save Current Config",
+              "type": "button",
+              "options": [
+                1
+              ],
+              "content": [
+                "id_cfg_save",
+                19,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keycodes": [],
+  "customKeycodes": [
+    {
+      "name": "BLE Pair",
+      "title": "[B_PAIR] Pair a new BLE device.",
+      "shortName": "PAIR"
+    },
+    {
+      "name": "BLE Device 1",
+      "title": "[BLE_DEV_1] Switch BLE connection to device 1.",
+      "shortName": "DEV1"
+    },
+    {
+      "name": "BLE Device 2",
+      "title": "[BLE_DEV_2] Switch BLE connection to device 2.",
+      "shortName": "DEV2"
+    },
+    {
+      "name": "BLE Device 3",
+      "title": "[BLE_DEV_3] Switch BLE connection to device 3.",
+      "shortName": "DEV3"
+    },
+    {
+      "name": "BLE Device 4",
+      "title": "[BLE_DEV_4] Switch BLE connection to device 4",
+      "shortName": "DEV4"
+    },
+    {
+      "name": "Clear All Bonds",
+      "title": "[BLE_CLEAR] Clear all ble bonds information",
+      "shortName": "CLR_A"
+    },
+    {
+      "name": "Enter Sleep",
+      "title": "[ENTER_SLEEP] Keyboard enter to sleep.",
+      "shortName": "SLEEP"
+    },
+    {
+      "name": "USB Mode",
+      "title": "[REPORT_USB] Enter USB mode / 切换到USB模式",
+      "shortName": "USB"
+    },
+    {
+      "name": "BLE Mode",
+      "title": "[REPORT_BLE] Enter BLE mode.",
+      "shortName": "BLE"
+    },
+    {
+      "name": "Sleep Time +",
+      "title": "[SLP_TIM_IN] Increase auto sleep time. Unit 10 min",
+      "shortName": "SLEEP+"
+    },
+    {
+      "name": "Sleep Time -",
+      "title": "[SLP_TIM_DE] Decrese auto sleep time. Unit 10 min",
+      "shortName": "SLEEP-"
+    },
+    {
+      "name": "Enter DFU Mode",
+      "title": "[ENTER_DFU] Enter DFU mode before OTA.",
+      "shortName": "DFU"
+    },
+    {
+      "name": "Firmware Version",
+      "title": "[FW_VER] Query firmware version.",
+      "shortName": "FW_VER"
+    },
+    {
+      "name": "Battery Level",
+      "title": "[BATTERY] Query battery level.",
+      "shortName": "BATT"
+    }
+  ],
+  "matrix": {
+    "rows": 8,
+    "cols": 8
+  },
+  "layouts": {
+    "labels": [],
+    "width": 15,
+    "height": 5,
+    "optionKeys": {},
+    "keys": [
+      {
+        "row": 3,
+        "col": 1,
+        "x": 0,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "mod"
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "x": 1,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 0,
+        "col": 0,
+        "x": 2,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "x": 3,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "x": 4,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "x": 5,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "x": 6,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 0,
+        "x": 7,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 1,
+        "x": 8,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 0,
+        "x": 9,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 1,
+        "x": 10,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 0,
+        "x": 11,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 1,
+        "x": 12,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 5,
+        "col": 0,
+        "x": 13,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 5,
+        "col": 1,
+        "x": 14,
+        "y": 0,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "x": 0,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1.5,
+        "color": "mod"
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "x": 1.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "x": 2.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "x": 3.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "x": 4.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "x": 5.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "x": 6.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 2,
+        "x": 7.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 3,
+        "x": 8.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 2,
+        "x": 9.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 3,
+        "x": 10.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 3,
+        "x": 11.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 2,
+        "x": 12.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 5,
+        "col": 2,
+        "x": 13.5,
+        "y": 1,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1.5,
+        "color": "mod"
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "x": 0,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1.75,
+        "color": "mod"
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "x": 1.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "x": 2.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "x": 3.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "x": 4.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "x": 5.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "x": 6.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 5,
+        "x": 7.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "x": 8.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 5,
+        "x": 9.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 4,
+        "x": 10.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 4,
+        "x": 11.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 5,
+        "col": 3,
+        "x": 12.75,
+        "y": 2,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 2.25,
+        "color": "mod"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "x": 0,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 2.25,
+        "color": "mod"
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "x": 2.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 0,
+        "col": 6,
+        "x": 3.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 0,
+        "col": 7,
+        "x": 4.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 6,
+        "x": 5.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 1,
+        "col": 7,
+        "x": 6.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 2,
+        "col": 6,
+        "x": 7.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 4,
+        "col": 6,
+        "x": 8.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 6,
+        "col": 6,
+        "x": 9.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 6,
+        "x": 10.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 7,
+        "col": 5,
+        "x": 11.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "alpha"
+      },
+      {
+        "row": 5,
+        "col": 5,
+        "x": 12.25,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1.75,
+        "color": "mod"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "x": 14,
+        "y": 3,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "mod"
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "x": 1.5,
+        "y": 4,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "mod"
+      },
+      {
+        "row": 3,
+        "col": 6,
+        "x": 2.5,
+        "y": 4,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1.5,
+        "color": "mod"
+      },
+      {
+        "row": 3,
+        "col": 7,
+        "x": 4,
+        "y": 4,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 6,
+        "color": "alpha"
+      },
+      {
+        "row": 5,
+        "col": 7,
+        "x": 10,
+        "y": 4,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1.5,
+        "color": "mod"
+      },
+      {
+        "row": 5,
+        "col": 6,
+        "x": 11.5,
+        "y": 4,
+        "r": 0,
+        "rx": 0,
+        "ry": 0,
+        "d": false,
+        "h": 1,
+        "w": 1,
+        "color": "mod"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.19281,0.58949,0.70734,1.00000",
+      "display-p3:0.55787,0.65283,0.63816,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+
+      ],
+      "name" : "piers",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.2
+      }
+    },
+    {
+      "layers" : [
+        {
+          "fill" : {
+            "linear-gradient" : [
+              "display-p3:0.50738,0.89398,1.00000,1.00000",
+              "display-p3:0.88868,0.96113,0.96783,1.00000"
+            ],
+            "orientation" : {
+              "start" : {
+                "x" : 0.5,
+                "y" : 1
+              },
+              "stop" : {
+                "x" : 0.5,
+                "y" : 0
+              }
+            }
+          },
+          "glass" : true,
+          "image-name" : "wall.png",
+          "name" : "wall",
+          "position" : {
+            "scale" : 1.08,
+            "translation-in-points" : [
+              9,
+              2
+            ]
+          }
+        }
+      ],
+      "name" : "wall",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "linear-gradient" : [
+              "display-p3:0.50738,0.89398,1.00000,1.00000",
+              "display-p3:0.68157,0.87958,0.96783,1.00000"
+            ],
+            "orientation" : {
+              "start" : {
+                "x" : 0.5,
+                "y" : 1
+              },
+              "stop" : {
+                "x" : 0.5,
+                "y" : 0
+              }
+            }
+          },
+          "glass" : true,
+          "image-name" : "depth.png",
+          "name" : "depth",
+          "opacity" : 1,
+          "position" : {
+            "scale" : 1.08,
+            "translation-in-points" : [
+              8,
+              2
+            ]
+          }
+        }
+      ],
+      "name" : "depth",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.4
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [
+      "macOS"
+    ]
+  }
+}
