@@ -20,6 +20,8 @@ For VIA and Vial keyboards, Viaduct can edit everything you could edit in the of
 
 For ZMK Studio keyboards, Viaduct edits the keymap. You'll need to unlock a ZMK keyboard before you can use it with the appropriate keybind, so make sure you have that mapped and know where it is. God knows I didn't.
 
+I'll be adding Sparkle support to this in v1.2, so please check back - after that's done you'll get automatic updates.
+
 ## Requirements
 
 - macOS 27.0 or later
