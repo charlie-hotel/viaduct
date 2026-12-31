@@ -26,6 +26,8 @@ For VIA and Vial keyboards, Viaduct can edit everything you could edit in the of
 
 For ZMK Studio keyboards, Viaduct edits the keymap. You'll need to unlock a ZMK keyboard before you can use it with the appropriate keybind, so make sure you have that mapped and know where it is. God knows I didn't.
 
+If you add a VIA json for a keyboard that supports VIA but isn't in the official tree, it's saved permanently.
+
 ## Requirements
 
 - macOS 27.0 or later
