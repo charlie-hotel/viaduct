@@ -11,6 +11,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-protobuf.git", exact: "1.44.0"),
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.11.2"),
     ],
     targets: [
         .target(
@@ -24,7 +25,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "Viaduct",
-            dependencies: ["ViaductCore"],
+            dependencies: ["ViaductCore", .product(name: "Sparkle", package: "Sparkle")],
             resources: [.copy("Resources")]
         ),
         .testTarget(

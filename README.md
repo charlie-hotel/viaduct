@@ -12,7 +12,7 @@ I ended up bundling ZMK and VIA support because these are the keyboards that I h
 
 I am mildly unsure about breaking from VIA/VIAL UI paradigms and doing keymapping from the sidebar, but I was more trying to follow the macOS HIG. So, we'll see how that goes longterm.
 
-I'll be adding Sparkle support to this in v1.2, so please check back - after that's done you'll get automatic updates.
+Automatic updates are delivered via Sparkle.
 
 ## Supported keyboards
 

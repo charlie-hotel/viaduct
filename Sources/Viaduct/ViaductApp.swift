@@ -24,6 +24,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct ViaductApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var app = AppModel()
+    private let updates: Updates
+    @State private var availability: UpdateAvailability
+
+    init() {
+        let updates = Updates()
+        self.updates = updates
+        _availability = State(initialValue: UpdateAvailability(updates.updater))
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -34,6 +42,7 @@ struct ViaductApp: App {
         .defaultSize(width: 1360, height: 780)
         .windowResizability(.contentMinSize)
         .commands {
+            UpdateCommands(updater: updates.updater, availability: availability)
             SidebarCommands()
             LayoutFileCommands()
             KeyboardCommands()

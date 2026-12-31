@@ -11,6 +11,7 @@
 		160C331F261A49B1B49B26D7 /* StudioKeycodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12F301A018ED37EE4A31912F /* StudioKeycodes.swift */; };
 		1E78B5A5FA411B90F1309E6E /* StudioViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843D49A245E6C836458D6356 /* StudioViews.swift */; };
 		399C9F11361B341824CFE77D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8DBB4F93F1285269ADA06D /* AppModel.swift */; };
+		432AFF4DF3A7867F3ED5A70A /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 3D4685CB7B7673040D344CE7 /* Sparkle */; };
 		4A3F0306BC67FED617566DD7 /* BoardFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F285DBA78388662A07D7D95 /* BoardFeatures.swift */; };
 		4D4839B711C36AF59138FB70 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 9DA1F0D048E2ACB6DB721DF0 /* AppIcon.icon */; };
 		53BD28DC2697E21AE515F566 /* FeatureViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0960449DD258471ABDF4C91A /* FeatureViews.swift */; };
@@ -23,6 +24,7 @@
 		A845F4D7DD6C6B1B96B46DC3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B189CADDF611BED919F13D1C /* ContentView.swift */; };
 		B409FD92169B760B8E2D5E6A /* StudioSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E013A761A65CBA45F6D458 /* StudioSession.swift */; };
 		C0C43B501CC272BAD19B8B17 /* EntryDifferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E9E9C33E39899FAB964A5EA /* EntryDifferences.swift */; };
+		E0CD5A31497A9B82250D82C8 /* Updates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60543227210A3D1924C80C1 /* Updates.swift */; };
 		ED4A5BBC553EBEBAFA69D002 /* ViaductCore in Frameworks */ = {isa = PBXBuildFile; productRef = 992630486C9AF9DE0490FAB3 /* ViaductCore */; };
 		EE1B967F917B6253FD1C8C28 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CE32C2BB1595550685AD2 /* SettingsView.swift */; };
 /* End PBXBuildFile section */
@@ -47,6 +49,7 @@
 		B189CADDF611BED919F13D1C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DAF1E3FE9896B1B63E1C551C /* Resources */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Resources; path = Sources/Viaduct/Resources; sourceTree = SOURCE_ROOT; };
 		F4C994C66B2B41AFE839D1BA /* BoardSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardSession.swift; sourceTree = "<group>"; };
+		F60543227210A3D1924C80C1 /* Updates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updates.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,6 +58,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ED4A5BBC553EBEBAFA69D002 /* ViaductCore in Frameworks */,
+				432AFF4DF3A7867F3ED5A70A /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -97,6 +101,7 @@
 				12F301A018ED37EE4A31912F /* StudioKeycodes.swift */,
 				88E013A761A65CBA45F6D458 /* StudioSession.swift */,
 				843D49A245E6C836458D6356 /* StudioViews.swift */,
+				F60543227210A3D1924C80C1 /* Updates.swift */,
 				869E60E91D774AA7232B02B1 /* ViaductApp.swift */,
 			);
 			path = Viaduct;
@@ -144,6 +149,7 @@
 			name = Viaduct;
 			packageProductDependencies = (
 				992630486C9AF9DE0490FAB3 /* ViaductCore */,
+				3D4685CB7B7673040D344CE7 /* Sparkle */,
 			);
 			productName = Viaduct;
 			productReference = A37C3C24384547982754F0EE /* Viaduct.app */;
@@ -174,6 +180,7 @@
 			mainGroup = 085C626C5FF443CD47D69871;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				B4FE04A18599011C5DA3910C /* XCRemoteSwiftPackageReference "Sparkle" */,
 				7B51467DB5C1081A785E02F6 /* XCLocalSwiftPackageReference "." */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -217,6 +224,7 @@
 				160C331F261A49B1B49B26D7 /* StudioKeycodes.swift in Sources */,
 				B409FD92169B760B8E2D5E6A /* StudioSession.swift in Sources */,
 				1E78B5A5FA411B90F1309E6E /* StudioViews.swift in Sources */,
+				E0CD5A31497A9B82250D82C8 /* Updates.swift in Sources */,
 				068429125FFF8F2F9B2EBD57 /* ViaductApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -356,6 +364,7 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Viaduct;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Viaduct connects to keyboards over Bluetooth to change their keymaps.";
@@ -367,6 +376,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = zone.kuritakey.viaduct;
 				PRODUCT_NAME = Viaduct;
 				SDKROOT = macosx;
+				SPARKLE_PUBLIC_KEY = "";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
@@ -384,6 +394,7 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Viaduct;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Viaduct connects to keyboards over Bluetooth to change their keymaps.";
@@ -395,6 +406,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = zone.kuritakey.viaduct;
 				PRODUCT_NAME = Viaduct;
 				SDKROOT = macosx;
+				SPARKLE_PUBLIC_KEY = "";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
@@ -429,7 +441,23 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		B4FE04A18599011C5DA3910C /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		3D4685CB7B7673040D344CE7 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B4FE04A18599011C5DA3910C /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
 		992630486C9AF9DE0490FAB3 /* ViaductCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ViaductCore;

@@ -44,6 +44,10 @@ jobs:
 
       - name: Archive
         run: |
+          VERSION_ARGS=()
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            VERSION_ARGS=(MARKETING_VERSION="${GITHUB_REF_NAME#v}" CURRENT_PROJECT_VERSION="${GITHUB_REF_NAME#v}")
+          fi
           xcodebuild archive \
             -project Viaduct.xcodeproj \
             -scheme Viaduct \
@@ -55,7 +59,9 @@ jobs:
             CODE_SIGN_IDENTITY="Developer ID Application" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             PROVISIONING_PROFILE_SPECIFIER= \
-            OTHER_CODE_SIGN_FLAGS="--timestamp"
+            OTHER_CODE_SIGN_FLAGS="--timestamp" \
+            SPARKLE_PUBLIC_KEY="${{ vars.SPARKLE_PUBLIC_KEY }}" \
+            "${VERSION_ARGS[@]}"
 
       - name: Export
         run: |
@@ -134,16 +140,32 @@ jobs:
           path: ${{ runner.temp }}/export/${{ env.ARCHIVE_NAME }}.zip
           if-no-files-found: error
 
+      - name: Generate appcast
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          APPCAST_DIR="$RUNNER_TEMP/appcast"
+          mkdir -p "$APPCAST_DIR"
+          cp "$RUNNER_TEMP/export/$ARCHIVE_NAME.zip" "$APPCAST_DIR/"
+          echo "$SPARKLE_PRIVATE_KEY" | "$RUNNER_TEMP/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast" \
+            --ed-key-file - \
+            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/" \
+            -o "$APPCAST_DIR/appcast.xml" \
+            "$APPCAST_DIR"
+          cat "$APPCAST_DIR/appcast.xml"
+
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           ZIP="$RUNNER_TEMP/export/$ARCHIVE_NAME.zip"
+          APPCAST="$RUNNER_TEMP/appcast/appcast.xml"
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$ZIP" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$GITHUB_REF_NAME" "$ZIP" "$APPCAST" --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$ZIP" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME"
+            gh release create "$GITHUB_REF_NAME" "$ZIP" "$APPCAST" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME"
           fi
 
       - name: Remove signing keychain

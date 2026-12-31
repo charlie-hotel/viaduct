@@ -6,6 +6,9 @@ options:
 packages:
   ViaductPackage:
     path: .
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle.git
+    exactVersion: 2.11.2
 targets:
   Viaduct:
     type: application
@@ -22,11 +25,14 @@ targets:
     dependencies:
       - package: ViaductPackage
         product: ViaductCore
+      - package: Sparkle
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: zone.kuritakey.viaduct
         PRODUCT_NAME: Viaduct
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: resources/Info.plist
+        SPARKLE_PUBLIC_KEY: ""
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_CFBundleDisplayName: Viaduct
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
