@@ -30,6 +30,7 @@ For ZMK Studio keyboards, Viaduct edits the keymap. You'll need to unlock a ZMK 
 
 - macOS 27.0 or later
 - Xcode 27.3 to build
+- No System Preferences privacy crap in order to run, Viaduct's CI builds are signed. You may need to provide Input Monitoring permissions if you want to use remapping over Bluetooth.
 
 ## Building
 
