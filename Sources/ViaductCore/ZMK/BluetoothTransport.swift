@@ -106,8 +106,9 @@ public final class StudioBluetoothCentral: NSObject, CBCentralManagerDelegate, @
         return true
     }
 
-    func cancel(_ peripheral: CBPeripheral) {
-        manager?.cancelPeripheralConnection(peripheral)
+    func cancel(_ identifier: UUID) {
+        guard let manager, manager.state == .poweredOn, let peripheral = peripherals[identifier] else { return }
+        manager.cancelPeripheralConnection(peripheral)
     }
 
     private func startTimer() {
@@ -169,6 +170,8 @@ public final class BluetoothStudioTransport: NSObject, StudioTransport, CBPeriph
     private var pendingChunks: [[UInt8]] = []
     private var writing: CheckedContinuation<Void, Error>?
     private var awaitingWrite = false
+    private var openTimer: DispatchWorkItem?
+    static let openTimeout: TimeInterval = 15
 
     init(central: StudioBluetoothCentral, identifier: UUID, label: String) {
         self.central = central
@@ -182,6 +185,7 @@ public final class BluetoothStudioTransport: NSObject, StudioTransport, CBPeriph
                 self.finishStream()
                 self.opening?.resume(throwing: ProtocolError("A newer connection attempt replaced this one."))
                 self.opening = result
+                self.startOpenTimer()
                 if let peripheral = self.peripheral, peripheral.state == .connected {
                     self.didConnect(peripheral)
                 } else if !self.central.connect(self.identifier) {
@@ -251,6 +255,7 @@ public final class BluetoothStudioTransport: NSObject, StudioTransport, CBPeriph
         let (stream, continuation) = AsyncStream<[UInt8]>.makeStream()
         self.stream = continuation
         self.opening = nil
+        stopOpenTimer()
         opening.resume(returning: stream)
     }
 
@@ -313,7 +318,18 @@ public final class BluetoothStudioTransport: NSObject, StudioTransport, CBPeriph
 
     public func close() {
         central.queue.async {
+            self.failOpening(ProtocolError("The Bluetooth connection was closed."))
+            self.writing?.resume(throwing: ProtocolError("The Bluetooth connection was closed."))
+            self.writing = nil
+            self.pendingChunks.removeAll()
+            self.awaitingWrite = false
             self.finishStream()
+        }
+    }
+
+    public func disconnect() {
+        central.queue.async {
+            self.central.cancel(self.identifier)
         }
     }
 
@@ -322,12 +338,30 @@ public final class BluetoothStudioTransport: NSObject, StudioTransport, CBPeriph
         let (stream, continuation) = AsyncStream<[UInt8]>.makeStream()
         self.stream = continuation
         self.opening = nil
+        stopOpenTimer()
         opening.resume(returning: stream)
     }
 
     private func failOpening(_ error: Error) {
+        stopOpenTimer()
         opening?.resume(throwing: error)
         opening = nil
+    }
+
+    private func startOpenTimer() {
+        stopOpenTimer()
+        let timer = DispatchWorkItem { [weak self] in
+            guard let self, self.opening != nil else { return }
+            self.failOpening(ProtocolError("The Bluetooth keyboard didn’t respond. Make sure it’s turned on and in range."))
+            self.central.cancel(self.identifier)
+        }
+        openTimer = timer
+        central.queue.asyncAfter(deadline: .now() + Self.openTimeout, execute: timer)
+    }
+
+    private func stopOpenTimer() {
+        openTimer?.cancel()
+        openTimer = nil
     }
 
     private func finishStream() {

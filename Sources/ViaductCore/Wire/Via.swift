@@ -252,7 +252,7 @@ public class ViaProtocol: @unchecked Sendable {
             if piece != before { try await setMacroBuffer(offset: UInt16(start), piece) }
             start = end
         }
-        if Int(marker) >= bytes.count { try await setMacroBuffer(offset: marker, [0x00]) }
+        try await setMacroBuffer(offset: marker, [bytes.count > Int(marker) ? bytes[Int(marker)] : 0x00])
     }
 
     public func resetKeymap() async throws { _ = try await exchange(.dynamicKeymapReset) }

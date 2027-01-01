@@ -147,7 +147,7 @@ struct BoardDetailView: View {
     }
 
     private var unlocking: Binding<Bool> {
-        Binding(get: { session.unlockCountdown != nil }, set: { if !$0 { session.unlockCountdown = nil } })
+        Binding(get: { session.unlockCountdown != nil }, set: { if !$0 { session.cancelUnlock() } })
     }
 
     @ViewBuilder
@@ -327,7 +327,7 @@ struct UnlockSheet: View {
             ProgressView(value: steps - Double(session.unlockCountdown ?? Vial.unlockSteps), total: steps)
             HStack {
                 Spacer()
-                Button("Close", role: .cancel) { session.unlockCountdown = nil }
+                Button("Close", role: .cancel) { session.cancelUnlock() }
                     .keyboardShortcut(.cancelAction)
             }
         }

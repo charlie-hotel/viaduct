@@ -107,6 +107,10 @@ public enum MacroSteps {
                 }
             case .key, .press, .release:
                 let kind: MacroAction.Kind = step.kind == .key ? .tap : step.kind == .press ? .press : .release
+                guard !step.key.isNothing else {
+                    writing.problems.append(MacroProblem(step: index, what: "Choose a key for this step."))
+                    continue
+                }
                 guard let produced = keyActions(kind, step.key, context) else {
                     writing.problems.append(MacroProblem(step: index, what: "This keyboard’s macros can hold only basic keys, so \(step.key.name) can’t be used."))
                     continue

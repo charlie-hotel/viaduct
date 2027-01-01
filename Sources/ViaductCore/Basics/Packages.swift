@@ -1,17 +1,42 @@
+import Compression
 import Foundation
 
 public enum XZ {
     public static func decompress(_ compressed: [UInt8], maxSize: Int, what: String) throws -> [UInt8] {
         guard !compressed.isEmpty else { throw ProtocolError("\(what) is empty.") }
-        let output: Data
-        do {
-            output = try (Data(compressed) as NSData).decompressed(using: .lzma) as Data
-        } catch {
+        let stream = UnsafeMutablePointer<compression_stream>.allocate(capacity: 1)
+        defer { stream.deallocate() }
+        guard compression_stream_init(stream, COMPRESSION_STREAM_DECODE, COMPRESSION_LZMA) == COMPRESSION_STATUS_OK else {
             throw ProtocolError("\(what) is damaged.")
         }
+        defer { compression_stream_destroy(stream) }
+        let chunk = 1 << 16
+        var output: [UInt8] = []
+        var buffer = [UInt8](repeating: 0, count: chunk)
+        var tooLarge = false
+        let status: compression_status = compressed.withUnsafeBufferPointer { input in
+            stream.pointee.src_ptr = input.baseAddress!
+            stream.pointee.src_size = input.count
+            while true {
+                let result = buffer.withUnsafeMutableBufferPointer { space -> compression_status in
+                    stream.pointee.dst_ptr = space.baseAddress!
+                    stream.pointee.dst_size = chunk
+                    return compression_stream_process(stream, Int32(COMPRESSION_STREAM_FINALIZE.rawValue))
+                }
+                let produced = chunk - stream.pointee.dst_size
+                guard output.count + produced <= maxSize else {
+                    tooLarge = true
+                    return COMPRESSION_STATUS_ERROR
+                }
+                output.append(contentsOf: buffer[0..<produced])
+                if result != COMPRESSION_STATUS_OK { return result }
+                if produced == 0, stream.pointee.src_size == 0 { return COMPRESSION_STATUS_ERROR }
+            }
+        }
+        if tooLarge { throw ProtocolError("\(what) is too large to open.") }
+        guard status == COMPRESSION_STATUS_END else { throw ProtocolError("\(what) is damaged.") }
         guard !output.isEmpty else { throw ProtocolError("\(what) is empty.") }
-        guard output.count <= maxSize else { throw ProtocolError("\(what) is too large to open.") }
-        return Array(output)
+        return output
     }
 }
 

@@ -83,10 +83,13 @@ final class StudioSession: Identifiable {
     func close() {
         notificationTask?.cancel()
         notificationTask = nil
-        if let client {
-            Task { await client.close() }
+        let client = client
+        let transport = transport
+        Task {
+            await client?.close()
+            transport.disconnect()
         }
-        client = nil
+        self.client = nil
     }
 
     private func listen(_ client: StudioClient) {

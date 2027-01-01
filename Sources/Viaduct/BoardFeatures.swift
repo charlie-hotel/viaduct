@@ -38,6 +38,26 @@ final class FeatureState {
     var customValues: CustomValues = [:]
     var customLoaded = false
     var message: String?
+    var macroWrites: Task<Void, Never>?
+    var pendingMacroWrites = 0
+
+    func reset() {
+        editingField = nil
+        macros = []
+        macroBytes = []
+        macroBufferSize = 0
+        macrosLoaded = false
+        qmkSettings = [:]
+        qmkSettingsLoaded = false
+        lighting = []
+        vialRgb = nil
+        vialRgbEffects = []
+        lightingLoaded = false
+        audio = nil
+        customValues = [:]
+        customLoaded = false
+        message = nil
+    }
 }
 
 extension BoardSession {
@@ -98,7 +118,8 @@ extension BoardSession {
 
     var hasPickTarget: Bool { features.editingField != nil || selectedTarget != nil }
 
-    private func run(_ body: @escaping @MainActor (VialProtocol) async throws -> Void) {
+    private func run(_ body: @escaping @MainActor (VialProtocol) async throws -> Void,
+                     failed: (@MainActor () -> Void)? = nil) {
         guard let handle = protocolHandle else { return }
         busy += 1
         Task {
@@ -106,6 +127,7 @@ extension BoardSession {
             do {
                 try await body(handle)
             } catch {
+                failed?()
                 features.message = "\(error)"
             }
         }
@@ -124,12 +146,14 @@ extension BoardSession {
         }
         let previous = keyboard.tapDances[index]
         self.keyboard?.tapDances[index] = dance
+        registerUndo(undo, "Change Tap Dance") { $0.setTapDance(index, previous, undo: undo) }
         run { handle in
             try await handle.setTapDance(UInt8(index), entry)
             let stored = Vial.decode(try await handle.tapDance(UInt8(index)), version: keyboard.keycodeVersion)
             self.keyboard?.tapDances[index] = stored
             self.features.message = stored == dance ? nil : EntryDifferences.tapDance(index, requested: dance, saved: stored)
-            self.registerUndo(undo, "Change Tap Dance") { $0.setTapDance(index, previous, undo: undo) }
+        } failed: {
+            if self.keyboard?.tapDances[index] == dance { self.keyboard?.tapDances[index] = previous }
         }
     }
 
@@ -141,12 +165,14 @@ extension BoardSession {
         }
         let previous = keyboard.combos[index]
         self.keyboard?.combos[index] = combo
+        registerUndo(undo, "Change Combo") { $0.setCombo(index, previous, undo: undo) }
         run { handle in
             try await handle.setCombo(UInt8(index), entry)
             let stored = Vial.decode(try await handle.combo(UInt8(index)), version: keyboard.keycodeVersion)
             self.keyboard?.combos[index] = stored
             self.features.message = stored == combo ? nil : EntryDifferences.combo(index, requested: combo, saved: stored)
-            self.registerUndo(undo, "Change Combo") { $0.setCombo(index, previous, undo: undo) }
+        } failed: {
+            if self.keyboard?.combos[index] == combo { self.keyboard?.combos[index] = previous }
         }
     }
 
@@ -158,12 +184,14 @@ extension BoardSession {
         }
         let previous = keyboard.keyOverrides[index]
         self.keyboard?.keyOverrides[index] = rule
+        registerUndo(undo, "Change Key Override") { $0.setKeyOverride(index, previous, undo: undo) }
         run { handle in
             try await handle.setKeyOverride(UInt8(index), entry)
             let stored = Vial.decode(try await handle.keyOverride(UInt8(index)), version: keyboard.keycodeVersion)
             self.keyboard?.keyOverrides[index] = stored
             self.features.message = stored == rule ? nil : EntryDifferences.keyOverride(index, requested: rule, saved: stored)
-            self.registerUndo(undo, "Change Key Override") { $0.setKeyOverride(index, previous, undo: undo) }
+        } failed: {
+            if self.keyboard?.keyOverrides[index] == rule { self.keyboard?.keyOverrides[index] = previous }
         }
     }
 
@@ -175,12 +203,14 @@ extension BoardSession {
         }
         let previous = keyboard.altRepeatKeys[index]
         self.keyboard?.altRepeatKeys[index] = rule
+        registerUndo(undo, "Change Alt Repeat Key") { $0.setAltRepeatKey(index, previous, undo: undo) }
         run { handle in
             try await handle.setAltRepeatKey(UInt8(index), entry)
             let stored = Vial.decode(try await handle.altRepeatKey(UInt8(index)), version: keyboard.keycodeVersion)
             self.keyboard?.altRepeatKeys[index] = stored
             self.features.message = stored == rule ? nil : EntryDifferences.altRepeatKey(index, requested: rule, saved: stored)
-            self.registerUndo(undo, "Change Alt Repeat Key") { $0.setAltRepeatKey(index, previous, undo: undo) }
+        } failed: {
+            if self.keyboard?.altRepeatKeys[index] == rule { self.keyboard?.altRepeatKeys[index] = previous }
         }
     }
 
@@ -232,16 +262,44 @@ extension BoardSession {
             features.message = "The macros need \(bytes.count) bytes, but this keyboard has room for \(features.macroBufferSize)."
             return
         }
-        let stored = features.macroBytes
+        guard let handle = protocolHandle else { return }
         let size = features.macroBufferSize
-        run { handle in
-            try await handle.writeMacros(stored: stored, bytes, bufferSize: size)
-            let readBack = try await handle.readMacros(count: keyboard.report.macroCount, bufferSize: size)
+        let count = keyboard.report.macroCount
+        let wanted = writings.map(\.actions)
+        registerUndo(undo, "Change Macro") { $0.setMacro(index, previous, undo: undo) }
+        let earlier = features.macroWrites
+        features.pendingMacroWrites += 1
+        busy += 1
+        features.macroWrites = Task {
+            await earlier?.value
+            defer {
+                self.features.pendingMacroWrites -= 1
+                self.busy -= 1
+            }
+            var failure: String?
+            var readBack: [UInt8]?
+            do {
+                try await handle.writeMacros(stored: self.features.macroBytes, bytes, bufferSize: size)
+                readBack = try await handle.readMacros(count: count, bufferSize: size)
+            } catch {
+                failure = "\(error)"
+                self.features.macroBytes = []
+                readBack = try? await handle.readMacros(count: count, bufferSize: size)
+            }
+            guard let readBack else {
+                self.features.message = failure
+                return
+            }
             self.features.macroBytes = readBack
-            let decoded = MacroCodec.decode(readBack, count: Int(keyboard.report.macroCount), format: context.format)
-            self.features.message = decoded == writings.map(\.actions) ? nil
-                : EntryDifferences.macros(requested: writings.map(\.actions), saved: decoded)
-            self.registerUndo(undo, "Change Macro") { $0.setMacro(index, previous, undo: undo) }
+            let decoded = MacroCodec.decode(readBack, count: Int(count), format: context.format)
+            if decoded == wanted {
+                self.features.message = nil
+                return
+            }
+            self.features.message = failure ?? EntryDifferences.macros(requested: wanted, saved: decoded)
+            if self.features.pendingMacroWrites == 1, self.features.macrosLoaded {
+                self.features.macros = decoded.map { MacroSteps.steps(of: $0, context) }
+            }
         }
     }
 
@@ -257,15 +315,24 @@ extension BoardSession {
         let previous = writes.keys.reduce(into: [UInt16: UInt32]()) { $0[$1] = features.qmkSettings[$1] }
         guard writes.contains(where: { previous[$0.key] != $0.value }) else { return }
         for (qsid, value) in writes { features.qmkSettings[qsid] = value }
+        registerUndo(undo, "Change QMK Setting") { $0.setQmkSettings(previous, undo: undo) }
         run { handle in
-            for (qsid, value) in writes.sorted(by: { $0.key < $1.key }) {
-                try await handle.setQmkSetting(qsid, value)
-                let stored = try await handle.qmkSetting(qsid, width: QmkSetting.width(qsid))
-                self.features.qmkSettings[qsid] = stored
-                if stored != value { self.features.message = "The keyboard saved \(stored) instead of \(value) for this setting." }
-                if qsid == QmkSetting.comboTerm { self.keyboard?.comboTerm = UInt16(truncatingIfNeeded: stored) }
+            var confirmed = Set<UInt16>()
+            do {
+                for (qsid, value) in writes.sorted(by: { $0.key < $1.key }) {
+                    try await handle.setQmkSetting(qsid, value)
+                    let stored = try await handle.qmkSetting(qsid, width: QmkSetting.width(qsid))
+                    confirmed.insert(qsid)
+                    self.features.qmkSettings[qsid] = stored
+                    if stored != value { self.features.message = "The keyboard saved \(stored) instead of \(value) for this setting." }
+                    if qsid == QmkSetting.comboTerm { self.keyboard?.comboTerm = UInt16(truncatingIfNeeded: stored) }
+                }
+            } catch {
+                for (qsid, value) in writes where !confirmed.contains(qsid) && self.features.qmkSettings[qsid] == value {
+                    self.features.qmkSettings[qsid] = previous[qsid]
+                }
+                throw error
             }
-            self.registerUndo(undo, "Change QMK Setting") { $0.setQmkSettings(previous, undo: undo) }
         }
     }
 
@@ -304,11 +371,14 @@ extension BoardSession {
     func setLighting(_ index: Int, _ values: Lighting.Values, line: Lighting.Line, save: Bool = true) {
         let targets = lightingTargets
         guard index < targets.count, index < features.lighting.count else { return }
+        let previous = features.lighting[index]
         features.lighting[index] = values
         let maxBrightness = features.vialRgb?.maxBrightness ?? 255
         run { handle in
             try await Lighting.write(handle, targets[index], line: line, values, maxBrightness: maxBrightness)
             if save { try await Lighting.save(handle, targets[index]) }
+        } failed: {
+            if index < self.features.lighting.count, self.features.lighting[index] == values { self.features.lighting[index] = previous }
         }
     }
 
@@ -356,10 +426,13 @@ extension BoardSession {
     }
 
     func setCustomValue(_ control: CustomControl, _ value: [UInt8], save: Bool = true) {
+        let previous = features.customValues[control.name]
         features.customValues[control.name] = value
         run { handle in
             try await CustomMenuValues.write(handle, control, value)
             if save { try await handle.saveCustomValues(channel: control.channel) }
+        } failed: {
+            if self.features.customValues[control.name] == value { self.features.customValues[control.name] = previous }
         }
     }
 

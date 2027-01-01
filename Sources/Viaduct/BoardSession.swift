@@ -47,6 +47,7 @@ final class BoardSession: Identifiable {
     @ObservationIgnored private var channel: HIDDeviceChannel?
     @ObservationIgnored var protocolHandle: VialProtocol?
     @ObservationIgnored private var loadTask: Task<Void, Never>?
+    @ObservationIgnored private var unlockTask: Task<Void, Never>?
 
     init(info: HIDDeviceInfo, app: AppModel) {
         self.info = info
@@ -82,6 +83,7 @@ final class BoardSession: Identifiable {
 
     func close() {
         loadTask?.cancel()
+        unlockTask?.cancel()
         channel?.close()
         channel = nil
         protocolHandle = nil
@@ -99,6 +101,7 @@ final class BoardSession: Identifiable {
     func start(chosen: DefinitionRef? = nil, keepStatus: Bool = false) {
         loadTask?.cancel()
         state = .loading
+        features.reset()
         if !keepStatus { status = nil }
         let identity = identity
         loadTask = Task {
@@ -180,6 +183,10 @@ final class BoardSession: Identifiable {
             status = "\(keycode.name) can’t be stored by this keyboard’s firmware."
             return
         }
+        undo?.registerUndo(withTarget: self) { session in
+            MainActor.assumeIsolated { session.assign(previous, to: target, layer: layer, undo: undo) }
+        }
+        undo?.setActionName("Set Key")
         busy += 1
         Task {
             defer { busy -= 1 }
@@ -203,10 +210,6 @@ final class BoardSession: Identifiable {
                     }
                 }
                 status = stored == keycode ? nil : "The keyboard stored \(stored.name) instead of \(keycode.name)."
-                undo?.registerUndo(withTarget: self) { session in
-                    MainActor.assumeIsolated { session.assign(previous, to: target, layer: layer, undo: undo) }
-                }
-                undo?.setActionName("Set Key")
             } catch {
                 status = "The key could not be written: \(error)"
             }
@@ -240,21 +243,31 @@ final class BoardSession: Identifiable {
     }
 
     func unlock() {
-        guard let handle = protocolHandle, isLocked else { return }
+        guard let handle = protocolHandle, isLocked, unlockTask == nil else { return }
         unlockCountdown = Vial.unlockSteps
-        Task {
+        unlockTask = Task {
+            defer { unlockTask = nil }
             do {
                 let outcome = try await Vial.unlock(handle) { countdown in
-                    Task { @MainActor in self.unlockCountdown = countdown }
+                    Task { @MainActor in
+                        if self.unlockTask?.isCancelled == false { self.unlockCountdown = countdown }
+                    }
                 }
                 unlockCountdown = nil
                 load?.lock = try await handle.unlockStatus()
                 if outcome == .restartedLocked { status = "The keyboard restarted before it was unlocked." }
+            } catch is CancellationError {
+                unlockCountdown = nil
             } catch {
                 unlockCountdown = nil
                 status = "Unlock failed: \(error)"
             }
         }
+    }
+
+    func cancelUnlock() {
+        unlockTask?.cancel()
+        unlockCountdown = nil
     }
 
     func lock() {

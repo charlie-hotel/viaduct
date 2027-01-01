@@ -150,6 +150,7 @@ public enum MacroCodec {
             guard action.value <= 0xFF, action.value > UInt32(format.prefixed ? prefix : upCode) else { return nil }
             return [UInt8(action.value)]
         case .tap, .press, .release:
+            guard action.value != 0 else { return nil }
             let lead: [UInt8] = format.prefixed ? [prefix] : []
             if action.value <= 0xFF { return lead + [code(action.kind), UInt8(action.value)] }
             guard format.holdsAnyKeycode, action.value <= 0xFFFF else { return nil }

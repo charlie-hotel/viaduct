@@ -44,6 +44,9 @@ public struct SavedLayout: Sendable, Equatable {
 
     public var rows: Int { keymap.first?.count ?? 0 }
     public var columns: Int { keymap.first?.first?.count ?? 0 }
+    public var isRectangular: Bool {
+        keymap.allSatisfy { grid in grid.count == rows && grid.allSatisfy { $0.count == columns } }
+    }
 }
 
 public struct SavedLayoutError: Error, CustomStringConvertible, Sendable, Equatable {

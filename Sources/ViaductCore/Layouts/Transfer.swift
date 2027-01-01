@@ -134,8 +134,17 @@ public enum SavedLayoutTransfer {
         var changes = LayoutChanges()
         let keymap = keyboard.keymap
         let current = board.layout
+        let sameBoard = file.format == .via
+            ? (file.vendorId == current.vendorId && file.productId == current.productId)
+            : (file.uid != nil && file.uid == current.uid)
         if !file.keymap.isEmpty {
-            if file.rows != Int(keymap.rows) || file.columns != Int(keymap.columns) {
+            if !sameBoard {
+                changes.keymapFits = false
+                changes.leftOut.append("Keycodes won’t be changed because the file is for a different keyboard.")
+            } else if !file.isRectangular {
+                changes.keymapFits = false
+                changes.leftOut.append("Keycodes won’t be changed because the file’s layers aren’t all the same size.")
+            } else if file.rows != Int(keymap.rows) || file.columns != Int(keymap.columns) {
                 changes.keymapFits = false
                 changes.leftOut.append("Keycodes won’t be changed because the file is for a keyboard with \(file.rows) rows and \(file.columns) "
                                        + "columns, and this keyboard has \(keymap.rows) rows and \(keymap.columns) columns.")
@@ -155,7 +164,9 @@ public enum SavedLayoutTransfer {
             }
         }
         let hasFileKnobs = file.knobs.contains { $0.contains { $0.clockwise != nil || $0.counterClockwise != nil } }
-        if hasFileKnobs && current.knobs.isEmpty {
+        if hasFileKnobs && !sameBoard {
+            changes.leftOut.append("Rotary encoder changes won’t be applied because the file is for a different keyboard.")
+        } else if hasFileKnobs && current.knobs.isEmpty {
             changes.leftOut.append("Rotary encoder changes won’t be applied because this keyboard’s firmware doesn’t allow changing them.")
         } else {
             for (layer, knobs) in file.knobs.enumerated() where layer < current.knobs.count {
@@ -169,9 +180,6 @@ public enum SavedLayoutTransfer {
             }
         }
         if let options = file.layoutOptions, current.layoutOptions != nil, options != keyboard.layoutOptions {
-            let sameBoard = file.format == .via
-                ? (file.vendorId == current.vendorId && file.productId == current.productId)
-                : (file.uid != nil && file.uid == current.uid)
             if sameBoard { changes.layoutOptions = options } else {
                 changes.leftOut.append("Layout options won’t be applied because the file is for a different keyboard.")
             }

@@ -228,4 +228,38 @@ private func vialBoard() throws -> KeyboardSimulator {
         let reread = try await SavedLayoutTransfer.readBoard(vial, keyboard, vendorId: 0xFEED, productId: 0x0001)
         #expect(SavedLayoutTransfer.compare(reread, file, keyboard).isEmpty)
     }
+
+    @Test func unsuitableKeymapsAreLeftOut() async throws {
+        let board = try vialBoard()
+        let vial = VialProtocol(channel: board)
+        let keyboard = try #require(try await BoardLoader.load(vial, identity: DeviceIdentity()).keyboard)
+        let contents = try await SavedLayoutTransfer.readBoard(vial, keyboard, vendorId: 0xFEED, productId: 0x0001)
+        var ragged = contents.layout
+        ragged.keymap[1][0].append(.named("KC_Q"))
+        let raggedChanges = SavedLayoutTransfer.compare(contents, ragged, keyboard)
+        #expect(!raggedChanges.keymapFits && raggedChanges.keys.isEmpty)
+        #expect(raggedChanges.leftOut == ["Keycodes won’t be changed because the file’s layers aren’t all the same size."])
+        var other = contents.layout
+        other.uid = 0x99
+        other.keymap[1][0][0] = .named("KC_Q")
+        other.knobs[0][0].clockwise = .named("KC_MUTE")
+        let otherChanges = SavedLayoutTransfer.compare(contents, other, keyboard)
+        #expect(otherChanges.keys.isEmpty && otherChanges.knobs.isEmpty && !otherChanges.keymapFits)
+        #expect(otherChanges.leftOut.allSatisfy { $0.contains("different keyboard") } && otherChanges.leftOut.count == 2)
+    }
+
+    @Test func fullMacroBufferKeepsItsLastByte() async throws {
+        let board = try vialBoard()
+        let vial = VialProtocol(channel: board)
+        let bytes = [UInt8](repeating: 0x41, count: board.macroBuffer.count - 1) + [0]
+        board.macroBuffer = bytes
+        try await vial.writeMacros(stored: bytes, bytes, bufferSize: UInt16(bytes.count))
+        #expect(board.macroBuffer == bytes)
+    }
+
+    @Test func emptyMacroKeysAreNotWritten() throws {
+        let context = MacroContext(format: .vialExtended, version: .v0_0_7, host: .us)
+        #expect(MacroSteps.actions(of: [.key(.no)], context).problems.map(\.step) == [0])
+        #expect(throws: InvalidArgumentError.self) { try MacroCodec.encode([[MacroAction(.tap, 0)]], format: .vialExtended) }
+    }
 }

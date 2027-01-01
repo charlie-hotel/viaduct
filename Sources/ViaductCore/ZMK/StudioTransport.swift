@@ -9,4 +9,9 @@ public protocol StudioTransport: AnyObject, Sendable {
     func open() async throws -> AsyncStream<[UInt8]>
     func write(_ bytes: [UInt8]) async throws
     func close()
+    func disconnect()
+}
+
+extension StudioTransport {
+    public func disconnect() {}
 }

@@ -131,5 +131,9 @@ import Testing
         #expect(try XZ.decompress(try fixture("vial.json.xz"), maxSize: 1 << 20, what: "Fixture") == (try fixture("vial.json")))
         #expect(throws: ProtocolError.self) { try XZ.decompress(try fixture("vial.json.xz"), maxSize: 16, what: "Fixture") }
         #expect(throws: ProtocolError.self) { try XZ.decompress([1, 2, 3], maxSize: 16, what: "Fixture") }
+        let plain = try fixture("vial.json")
+        #expect(try XZ.decompress(try fixture("vial.json.xz"), maxSize: plain.count, what: "Fixture") == plain)
+        let bomb = Array(try (Data(count: 64 << 20) as NSData).compressed(using: .lzma) as Data)
+        #expect(throws: ProtocolError("Fixture is too large to open.")) { try XZ.decompress(bomb, maxSize: 1 << 20, what: "Fixture") }
     }
 }

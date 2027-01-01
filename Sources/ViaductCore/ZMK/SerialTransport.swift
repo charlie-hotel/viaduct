@@ -98,7 +98,7 @@ public final class SerialPortMonitor: @unchecked Sendable {
         guard IORegistryEntryGetRegistryEntryID(service, &id) == KERN_SUCCESS,
               let path = IORegistryEntryCreateCFProperty(service, kIOCalloutDeviceKey as CFString, kCFAllocatorDefault, 0)?
                 .takeRetainedValue() as? String,
-              path.hasPrefix("/dev/cu.usbmodem") else { return nil }
+              path.hasPrefix("/dev/cu.usbmodem"), hasHIDInterface(service) else { return nil }
         func search(_ key: String) -> Any? {
             IORegistryEntrySearchCFProperty(service, kIOServicePlane, key as CFString, kCFAllocatorDefault,
                                             IOOptionBits(kIORegistryIterateRecursively | kIORegistryIterateParents))
@@ -110,6 +110,33 @@ public final class SerialPortMonitor: @unchecked Sendable {
                               product: search("USB Product Name") as? String ?? search("kUSBProductString") as? String ?? "",
                               manufacturer: search("USB Vendor Name") as? String ?? search("kUSBVendorString") as? String ?? "",
                               vendorId: number("idVendor"), productId: number("idProduct"))
+    }
+
+    private static func hasHIDInterface(_ service: io_object_t) -> Bool {
+        var entry = service
+        IOObjectRetain(entry)
+        var device: io_object_t = 0
+        while device == 0 {
+            var parent: io_object_t = 0
+            let status = IORegistryEntryGetParentEntry(entry, kIOServicePlane, &parent)
+            IOObjectRelease(entry)
+            guard status == KERN_SUCCESS else { return false }
+            if IOObjectConformsTo(parent, "IOUSBHostDevice") != 0 { device = parent } else { entry = parent }
+        }
+        defer { IOObjectRelease(device) }
+        var iterator: io_iterator_t = 0
+        guard IORegistryEntryCreateIterator(device, kIOServicePlane, IOOptionBits(kIORegistryIterateRecursively), &iterator) == KERN_SUCCESS else {
+            return false
+        }
+        defer { IOObjectRelease(iterator) }
+        while case let child = IOIteratorNext(iterator), child != 0 {
+            defer { IOObjectRelease(child) }
+            guard IOObjectConformsTo(child, "IOUSBHostInterface") != 0,
+                  let value = IORegistryEntryCreateCFProperty(child, "bInterfaceClass" as CFString, kCFAllocatorDefault, 0)?
+                    .takeRetainedValue() as? NSNumber else { continue }
+            if value.intValue == 3 { return true }
+        }
+        return false
     }
 
     private func publish() {

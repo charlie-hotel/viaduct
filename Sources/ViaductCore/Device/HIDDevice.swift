@@ -219,6 +219,8 @@ public final class HIDDeviceChannel: DeviceChannel, @unchecked Sendable {
     private var active: Job?
     private var activeSerial = 0
     private var deadline: DispatchWorkItem?
+    private var draining = false
+    private static let lateReplyGrace = 250
 
     private struct Job {
         let serial: Int
@@ -306,7 +308,7 @@ public final class HIDDeviceChannel: DeviceChannel, @unchecked Sendable {
     }
 
     private func advance() {
-        guard active == nil, !backlog.isEmpty else { return }
+        guard active == nil, !draining, !backlog.isEmpty else { return }
         let job = backlog.removeFirst()
         active = job
         if job.wantsReply {
@@ -327,12 +329,19 @@ public final class HIDDeviceChannel: DeviceChannel, @unchecked Sendable {
     }
 
     private func incoming(_ report: [UInt8]) {
-        guard let job = active, job.wantsReply, job.accepts?(report) ?? true else { return }
+        guard !draining, let job = active, job.wantsReply, job.accepts?(report) ?? true else { return }
         complete(job.serial, .success(report))
     }
 
     private func expire(_ serial: Int) {
+        guard active?.serial == serial else { return }
+        draining = true
         complete(serial, .failure(HIDTransportError("The keyboard didn’t respond in time.")))
+        queue.asyncAfter(deadline: .now() + .milliseconds(Self.lateReplyGrace)) { [weak self] in
+            guard let self else { return }
+            draining = false
+            advance()
+        }
     }
 
     private func complete(_ serial: Int, _ outcome: Result<[UInt8], Error>) {
